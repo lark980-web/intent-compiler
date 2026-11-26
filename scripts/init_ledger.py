@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""init_ledger.py — 生成固定结构的 LEDGER.md 骨架（意图编译器 v3.1）。
+"""init_ledger.py — 生成固定结构的 LEDGER.md 骨架（意图编译器 v3.1.1）。
 
 把「账本即续传」的结构从靠模型记，变成靠文件保证。
 新回合/新会话只读 LEDGER.md，不考古对话历史。
@@ -38,6 +38,9 @@ TEMPLATE = """\
 ## 目标（逐字，勿改）
 {goal}
 
+## 子目标（失败 / 重试按子目标分别计，禁止跨目标合并）
+<!-- 每条：- <子目标名>｜失败 0/2｜重试 0/2｜状态：进行中 -->
+
 ## 已完成
 <!-- 每条：- ✅ <步骤>：<关键事实>｜证据：<文件路径或命令> -->
 
@@ -69,7 +72,7 @@ def make_slug(goal: str, limit: int = 24) -> str:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="init_ledger.py",
-        description="生成固定结构的 LEDGER.md 骨架（意图编译器 v3.1）",
+        description="生成固定结构的 LEDGER.md 骨架（意图编译器 v3.1.1）",
     )
     p.add_argument("goal", help="用户原始目标，逐字传入，不要自己改写")
     p.add_argument("--steps", type=int, default=5, help="编译出的原子步骤数 N（默认 5）")
